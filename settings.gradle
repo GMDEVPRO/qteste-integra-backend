@@ -1,0 +1,3 @@
+rootProject.name = 'qtesteintegra'
+
+include 'usuario-service', 'agendamento-service', 'pagamento-service'

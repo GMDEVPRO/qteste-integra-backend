@@ -1,0 +1,19 @@
+server:
+  port: 8083
+spring:
+  application:
+    name: pagamento-service
+  datasource:
+    url: jdbc:postgresql://localhost:5435/pagamento
+    username: postgres
+    password: postgres
+  jpa:
+    hibernate:
+      ddl-auto: update
+
+agendamento:
+  url: http://localhost:8082
+
+pagamento:
+  # Segredo que o provedor envia no header X-Webhook-Secret. Troque fora do ambiente local.
+  webhook-secret: troque-este-segredo-local

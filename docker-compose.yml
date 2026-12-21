@@ -1,0 +1,16 @@
+services:
+  usuario-db:
+    image: postgres:17
+    restart: unless-stopped
+    environment: { POSTGRES_DB: usuario, POSTGRES_PASSWORD: postgres }
+    ports: ["5433:5432"]
+  agendamento-db:
+    image: postgres:17
+    restart: unless-stopped
+    environment: { POSTGRES_DB: agendamento, POSTGRES_PASSWORD: postgres }
+    ports: ["5434:5432"]
+  pagamento-db:
+    image: postgres:17
+    restart: unless-stopped
+    environment: { POSTGRES_DB: pagamento, POSTGRES_PASSWORD: postgres }
+    ports: ["5435:5432"]
