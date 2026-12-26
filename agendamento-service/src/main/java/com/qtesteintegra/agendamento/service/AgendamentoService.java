@@ -61,7 +61,7 @@ public class AgendamentoService {
         ag.setInicio(inicio);
         ag.setFim(inicio.plusMinutes(servico.getDuracaoMinutos()));
         ag.setValor(servico.getPreco());
-        ag.setChaveSlot(servico.getId() + "|" + inicio);
+        ag.setChaveSlot(inicio.toString());
         ag.setCanal(canal);
         if (gratuito) {
             ag.setStatus(CONFIRMADO);

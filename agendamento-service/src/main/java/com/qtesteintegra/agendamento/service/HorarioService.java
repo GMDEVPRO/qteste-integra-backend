@@ -22,7 +22,10 @@ import java.util.TreeSet;
 import static com.qtesteintegra.agendamento.entity.StatusAgendamento.CONFIRMADO;
 import static com.qtesteintegra.agendamento.entity.StatusAgendamento.PENDENTE_PAGAMENTO;
 
-/** Calcula os horarios livres a partir das janelas semanais, bloqueios e agendamentos existentes. */
+/**
+ * Calcula os horarios livres: janelas semanais do servico, em grade fixa (ex.: de 30 em 30 minutos),
+ * descontando bloqueios e os agendamentos de qualquer servico (voce atende uma pessoa por vez).
+ */
 @Service
 @RequiredArgsConstructor
 public class HorarioService {
@@ -34,14 +37,14 @@ public class HorarioService {
     private final BloqueioRepository bloqueioRepository;
     private final AgendamentoRepository agendamentoRepository;
 
-    @Value("${agendamento.antecedencia-minima-horas:12}")
+    @Value("${agendamento.antecedencia-minima-horas:2}")
     private long antecedenciaHoras;
 
     @Value("${agendamento.horizonte-dias:30}")
     private long horizonteDias;
 
-    @Value("${agendamento.intervalo-minutos:10}")
-    private long intervaloMinutos;
+    @Value("${agendamento.grade-minutos:30}")
+    private long gradeMinutos;
 
     /** Versao publica: horarios no formato HH:mm. */
     public List<String> listar(Long servicoId, LocalDate data) {
@@ -65,11 +68,11 @@ public class HorarioService {
         }
 
         List<AgendamentoEntity> ocupados = agendamentoRepository.findAtivosNoPeriodo(
-                servico.getId(), OCUPAM_HORARIO, data.atStartOfDay(), data.plusDays(1).atStartOfDay());
+                OCUPAM_HORARIO, data.atStartOfDay(), data.plusDays(1).atStartOfDay());
 
         LocalDateTime primeiroPermitido = agora.plusHours(antecedenciaHoras);
         long duracao = servico.getDuracaoMinutos();
-        long passo = duracao + intervaloMinutos;
+        long passo = Math.max(gradeMinutos, 5);
 
         var livres = new TreeSet<LocalTime>();
         for (var janela : janelas) {

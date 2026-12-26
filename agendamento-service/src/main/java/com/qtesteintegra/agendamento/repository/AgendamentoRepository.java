@@ -15,15 +15,14 @@ public interface AgendamentoRepository extends JpaRepository<AgendamentoEntity, 
 
     Optional<AgendamentoEntity> findByCodigo(String codigo);
 
+    /** Agenda unica: considera os agendamentos de TODOS os servicos que se sobrepoem ao periodo. */
     @Query("""
             select a from AgendamentoEntity a
-            where a.servico.id = :servicoId
-              and a.status in :status
+            where a.status in :status
               and a.inicio < :ate
               and a.fim > :de
             """)
-    List<AgendamentoEntity> findAtivosNoPeriodo(@Param("servicoId") Long servicoId,
-                                                @Param("status") Collection<StatusAgendamento> status,
+    List<AgendamentoEntity> findAtivosNoPeriodo(@Param("status") Collection<StatusAgendamento> status,
                                                 @Param("de") LocalDateTime de,
                                                 @Param("ate") LocalDateTime ate);
 

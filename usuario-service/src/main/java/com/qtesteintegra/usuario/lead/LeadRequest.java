@@ -8,7 +8,7 @@ import jakarta.validation.constraints.Size;
 
 public record LeadRequest(
         @NotBlank @Size(max = 120) String nome,
-        @NotBlank @Email @Size(max = 160) String email,
+        @Email @Size(max = 160) String email,
         @NotBlank @Size(max = 25) String whatsapp,
         @Size(max = 120) String empresa,
         @Size(max = 60) String provedor,

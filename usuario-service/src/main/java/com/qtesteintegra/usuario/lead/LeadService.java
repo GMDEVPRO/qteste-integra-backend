@@ -17,7 +17,7 @@ public class LeadService {
     public LeadCriadoResponse criar(LeadRequest req) {
         var l = new LeadEntity();
         l.setNome(req.nome().trim());
-        l.setEmail(req.email().trim().toLowerCase());
+        l.setEmail(req.email() == null ? "" : req.email().trim().toLowerCase());
         l.setWhatsapp(normalizarWhatsapp(req.whatsapp()));
         l.setEmpresa(limpar(req.empresa()));
         l.setProvedor(limpar(req.provedor()));
